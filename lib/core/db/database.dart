@@ -131,7 +131,15 @@ class KeyValues extends Table {
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.executor);
 
-  factory AppDatabase.open() => AppDatabase(driftDatabase(name: 'lentera'));
+    factory AppDatabase.open() => AppDatabase(
+        driftDatabase(
+          name: 'lentera',
+          web: DriftWebOptions(
+            sqlite3Wasm: Uri.parse('sqlite3.wasm'),
+            driftWorker: Uri.parse('drift_worker.js'),
+          ),
+        ),
+      );
 
   @override
   int get schemaVersion => 1;
